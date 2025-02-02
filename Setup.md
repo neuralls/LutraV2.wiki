@@ -22,6 +22,4 @@ function Import(file: string, args)
 
     return loadstring(game:HttpGetAsync(url), filename)(args or false)
 end
-
-Import("Framework")
 ```

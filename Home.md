@@ -1,1 +1,1 @@
-Welcome to the LutraV2 wiki!
+The framework works by using the vararg ({...}) expression in the loadstring parameters to link one table (the framework) to multiple other environments

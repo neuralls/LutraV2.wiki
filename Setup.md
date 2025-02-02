@@ -23,3 +23,7 @@ function Import(file: string, args)
     return loadstring(game:HttpGetAsync(url), filename)(args or false)
 end
 ```
+## Including the Framework
+```lua
+local Framework = Import("Framework")
+```

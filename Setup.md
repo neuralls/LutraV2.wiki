@@ -1,16 +1,18 @@
 # Framework Dependency
 ```lua
-local owner, branch = "neuralls", "main" -- if forked change to your project credentials
+local owner, branch = "neuralls", "main" -- change if you forked the repo
 
-function Import(file: string, args)
+function Import(file: string, ...)
+    local args = {...}  -- Capture all arguments as a table
     local folder, filename = "", file
 
     if file:find("/") then -- handle folders
         folder, filename = file:match("([^/]+)/(.+)")
     end
 
-    if typeof(args) == "table" and args.Modules[filename] then -- check if module exists, if it does return it
-        return args.Modules[filename]
+    -- Check if module is already loaded
+    if typeof(args[1]) == "table" and args[1].Modules[filename] then
+        return args[1].Modules[filename]
     end
 
     local url
@@ -20,7 +22,7 @@ function Import(file: string, args)
         url = ("https://raw.githubusercontent.com/%s/LutraV2/refs/heads/%s/%s.lua"):format(owner, branch, filename) -- no folder
     end
 
-    return loadstring(game:HttpGetAsync(url), filename)(args or false) -- input url, use filename for debugging, pass arguments
+    return loadstring(game:HttpGetAsync(url), filename)(unpack(args))
 end
 ```
 ## Including the Framework

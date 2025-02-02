@@ -1,4 +1,4 @@
-# Initalizing the framework
+# Framework Dependency
 ```lua
 local owner, branch = "neuralls", "main"
 

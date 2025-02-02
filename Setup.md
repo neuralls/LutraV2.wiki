@@ -25,5 +25,5 @@ end
 ```
 ## Including the Framework
 ```lua
-local Framework = Import("Framework")
+local Framework = Import("Framework", ImportFunction) -- Import function is to provide it to the libraries
 ```

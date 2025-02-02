@@ -8,4 +8,6 @@ local Utils = Import("Libraries/Utilities", FrameworkVariable, {settings})
 
 ```
 ## Usage
+```lua
 Utils.Function(param1,param2,etc)
+```

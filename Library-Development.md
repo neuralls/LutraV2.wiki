@@ -1,3 +1,5 @@
+# Repository Library Development
+When creating a library the repositiory, it's important to follow standardized naming conventions, provide detailed documentation, and ensure that the library integrates smoothly with the overall framework.
 
 ### File Header  
 Each script should start with a comment that includes the file name and a description of its purpose. This helps identify the script and understand its functionality at a glance.
@@ -75,9 +77,29 @@ end
 ```
 
 ---
+
 ### Return the library for use in the calling script
 ```lua
 return LibName 
+```
+---
+
+# Personal Libraries
+Personal libraries are intended for individual use or smaller projects. They may not need to follow the repository guidelines but is good practice
+
+The library should behave the same as the native libraries here, the difference is how you'll load it
+
+
+There are many methods but this is the one that I use
+
+```lua
+    local externalLib = loadstring(game:HttpGetAsync("url"))({Framework})
+```
+
+```lua
+-- Personal libraries are usually less formal
+-- Focus on creating tools that work for your specific use case
+-- You can choose whether to share these libraries with others
 ```
 
 ---

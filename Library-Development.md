@@ -37,8 +37,55 @@ end
 
 ---
 
+### Create table and reference it in Modules
+```lua
+local LibName = {}
+Framework.Modules.LibName = LibName
+```
+
+---
+
+### Grab library dependencies from the framework
+```lua
+-- These are native libraries
+local services = Framework.Services
+local signals  = Framework.Modules.SignalHandler
+-- These are optional libraries
+local FontManager = Import("FontManager", Framework)
+local Utilities = Import("Utilities", Framework)
+-- This works but is deprecated since Import returns the library if it exists
+local Animations = Framework.Modules.Animations -- only works if the library was already imported with Import
+```
+
+---
+
+### Library functionality
+```lua
+-- code
+LibName.FuncName = function() end
+
+--Having a unload function is required if the library loops or stores anything in the game, ex:
+LibName.Names = {"Tom", "Harry", "Joe"-- Library table
+LibName.unload = function() -- this function is called by framework when the unload function is called
+    -- Do not destroy or disconnect instances or signals as the framework already does that if you've correctly used the framework
+    table.foreach(LibName.Instances, Destroy)
+    Framework.Modules.LibName = nil
+    LibName = nil
+end
+```
+
+---
+### Return the library for use in the calling script
+```lua
+return LibName 
+```
+
+---
+
 ### Key Points:
 - Use `({...})[1]` to access the first argument passed to the function.
 - `loadstring(code)({Framework})` executes the code with the framework passed as a table.
 - Always ensure the Framework is passed correctly and is a table before proceeding.
 - Use `error()` to handle cases where the framework is not passed properly, ensuring your script handles failures gracefully.
+- Add a unload function to remove library upvalues
+- Use framework libraries for signal management and instances

@@ -24,16 +24,20 @@ local Framework = ({...})[1] or nil  -- Fetch the first argument (Framework)
 -- Use loadstring() with the Framework passed as an argument to execute code
 -- Example: loadstring(code)({Framework})
 
+-- if your library is configurable grab the passed values
+local settings = ({...})[2] or {}
+
 --[[ 
     Explanation:
     - ({...}) stores the arguments as a table.
     - [1] accesses the first argument (Framework).
-    - The Framework must be a table, and the following check ensures it is.
+    - [2] accesces the second argument (settings).
+    - The Framework and settings must be a table, and the following check ensures it is.
 ]]
 
--- Check if the Framework is a table before continuing.
-if typeof(Framework) ~= "table" then
-    error("Framework not added: Invalid type")  -- Ensure framework is passed and is of type table
+-- Ensure parameters are correctly passed
+if typeof(Framework) ~= "table" or typeof(settings) ~= "table" then
+    error("Invalid parameter type")
 end
 ```
 
@@ -101,13 +105,3 @@ There are many methods but this is the one that I use
 -- Focus on creating tools that work for your specific use case
 -- You can choose whether to share these libraries with others
 ```
-
----
-
-### Key Points:
-- Use `({...})[1]` to access the first argument passed to the function.
-- `loadstring(code)({Framework})` executes the code with the framework passed as a table.
-- Always ensure the Framework is passed correctly and is a table before proceeding.
-- Use `error()` to handle cases where the framework is not passed properly, ensuring your script handles failures gracefully.
-- Add a unload function to remove library upvalues
-- Use framework libraries for signal management and instances
